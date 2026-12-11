@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional, List
 from datetime import datetime
+import re
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -11,14 +12,14 @@ def _validate_email(v: str) -> str:
 
 
 class UserCreate(BaseModel):
-    email: EmailStr
+    email: str
     username: str
     password: str = Field(min_length=8)
 
     _validate_email = field_validator("email")(_validate_email)
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    email: str
     password: str
 
     _validate_email = field_validator("email")(_validate_email)
