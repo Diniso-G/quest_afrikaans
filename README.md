@@ -65,5 +65,11 @@ Exploring a self-traned pronuciation model (MFCC/pitch features + scikit-learn) 
 - Known intergration gap: `/speech/score` currently only recieves text (`target_phrase`, `transcribed_text`), not audio - recorded clips is discarded right after `/speech/transcribe`. Using an acostic model in production requires changing the flow first.
 
 
+## Next steps you might want
+- Swap SQLite for Postgres in production
+- Add more topics to the offline fallback bank
+- Add a learning-path / curriculum layer on top of ad-hoc challenge generation
+- Deploy: e.g. backend on Fly.io/Render, front on Vercel/Netlify
 
+## DINISO GWABENI
 
